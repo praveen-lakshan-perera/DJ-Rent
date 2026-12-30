@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DJ VX plan preview</title>
+<meta name="claude:search" content="Interactive 3D stage configurator comparing three DJ VX plans: a 2D drawing, a live 3D stage and a photographic 3D stage with sculpted guests, volumetric light and ballroom, hall and beach venues. Drag a slider to compare plans, change the LED wall, sound, guests, lights and effects, and render a photo. Dark full-screen stage with crimson and gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <strong class="mark">DJ VX</strong>
+  <div class="plans" role="radiogroup" aria-label="Plan">
+    <button role="radio" data-plan="1">Launch<small>Plan 1, 2D</small></button>
+    <button role="radio" data-plan="2">Experience<small>Plan 2, live 3D</small></button>
+    <button role="radio" data-plan="3">Signature<small>Plan 3, photo real</small></button>
+  </div>
+  <a href="#compare">See the difference</a>
+</header>
+
+<main>
+<section class="studio" id="studio">
+  <div class="view" id="view">
+    <img id="poster" src="./shots/stage-3.jpg" alt="">
+    <canvas id="gl" aria-label="Interactive 3D stage. Drag to orbit."></canvas>
+    <canvas id="cad" hidden aria-label="2D front elevation and floor plan"></canvas>
+    <p id="msg" role="status">Building the stage…</p>
+    <div class="title"><h1 id="ptitle">Signature</h1><p id="pdesc"></p></div>
+    <div class="cams" id="cams" aria-label="Cameras"></div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Stage controls">
+      <button role="tab" id="t-stage" data-tab="stage" aria-controls="p-stage">Stage</button>
+      <button role="tab" id="t-light" data-tab="light" aria-controls="p-light">Light</button>
+      <button role="tab" id="t-show" data-tab="show" aria-controls="p-show">Show</button>
+      <button role="tab" id="t-photo" data-tab="photo" aria-controls="p-photo">Photo</button>
+    </div>
+    <div class="body">
+      <div role="tabpanel" id="p-stage" aria-labelledby="t-stage">
+        <fieldset data-min="3"><legend>Venue</legend>
+          <div class="seg" id="venue"></div>
+          <div class="seg" id="time"></div>
+        </fieldset>
+        <fieldset><legend>LED wall</legend>
+          <label for="ledText">Name on the wall</label>
+          <input id="ledText" maxlength="28" value="Nethmi & Kavin">
+          <div data-min="2"><label class="file" for="ledFile">Upload a logo or photo</label><input id="ledFile" type="file" accept="image/*"><button id="ledClear" class="text" hidden>Remove image</button></div>
+          <label for="ledW">Width <output id="ledWo"></output></label><input id="ledW" type="range" min="4" max="12" step="0.5" value="9">
+          <label for="ledH">Height <output id="ledHo"></output></label><input id="ledH" type="range" min="2" max="5" step="0.5" value="4">
+        </fieldset>
+        <fieldset><legend>Sound and guests</legend>
+          <label>Line array boxes per side</label><div class="seg" id="sound"></div>
+          <label for="crowd">Guests <output id="crowdo"></output></label><input id="crowd" type="range" min="0" max="180" step="5" value="110">
+        </fieldset>
+      </div>
+      <div role="tabpanel" id="p-light" aria-labelledby="t-light" hidden>
+        <fieldset data-min="2"><legend>Lighting colour</legend><div class="sw" id="swatch"></div></fieldset>
+        <fieldset data-min="3"><legend>Lighting mode</legend><div class="seg two" id="dmx"></div></fieldset>
+      </div>
+      <div role="tabpanel" id="p-show" aria-labelledby="t-show" hidden>
+        <fieldset data-min="3"><legend>Music</legend><button id="play" class="wide" aria-pressed="false">Play music</button></fieldset>
+        <fieldset data-min="3"><legend>Effects</legend><div class="seg two" id="fx"></div></fieldset>
+      </div>
+      <div role="tabpanel" id="p-photo" aria-labelledby="t-photo" hidden>
+        <fieldset data-min="3"><legend>Photo render</legend>
+          <p>Freezes the show and builds one picture from 160 passes, with real shadows from every light and true lens focus.</p>
+          <button id="photo" class="wide" type="button">Render photo</button>
+          <button id="save" class="text" type="button">Save picture as PNG</button>
+        </fieldset>
+        <fieldset data-min="2"><legend>Live quality</legend>
+          <div class="seg two" id="quality"></div>
+          <p id="qnote"></p>
+        </fieldset>
+      </div>
+    </div>
+    <div class="quote"><span>Estimated hire per day</span><b id="qsum"></b><small id="qinfo"></small></div>
+  </aside>
+</section>
+
+<section class="compare" id="compare">
+  <h2>Same show, same seat</h2>
+  <p class="lead">Drag the line. Every picture comes from the live preview above, with the same stage size and names. The two 3D plans also share one camera.</p>
+  <div class="pick">
+    <div class="seg" id="pickA" aria-label="Left picture"></div>
+    <div class="seg" id="pickB" aria-label="Right picture"></div>
+  </div>
+  <div class="wipe" id="wipe" style="--x:50%">
+    <img id="imgB" alt=""><img id="imgA" alt="">
+    <span class="tag a" id="tagA"></span><span class="tag b" id="tagB"></span>
+    <input id="wipeX" type="range" min="0" max="100" value="50" aria-label="Move the dividing line">
+  </div>
+
+  <h2>Look closer</h2>
+  <div class="close" id="close"></div>
+
+  <h2>Rooms that come with Signature</h2>
+  <div class="rooms" id="rooms"></div>
+</section>
+
+<section class="limit" id="limit">
+  <div>
+    <h2>Is there a limit to how real it can look?</h2>
+    <p class="lead">Yes. It is set by the customer's phone, because the phone has to redraw the whole stage about 30 times a second. Signature is built to sit at that line. The bars are a guide to realism, not a measurement.</p>
+    <ol id="ladder"></ol>
+  </div>
+</section>
+
+<section class="compare" id="plans">
+  <h2>What each plan gives you</h2>
+  <div class="cards" id="cards"></div>
+  <div class="scroll"><table><thead><tr><th>Capability</th><th>Launch</th><th>Experience</th><th>Signature</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note">Prices, timelines and capabilities come from the DJ VX proposal v2.0. The hire estimate uses the sample rates in the project's seed file. Names on the LED wall are sample content. Picture quality steps down by itself on slower phones and laptops.</p>
+</section>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
