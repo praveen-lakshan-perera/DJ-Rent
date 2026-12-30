@@ -132,6 +132,13 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F7F8FB] text-[#0B101D]">
+      <a
+        href="/3d/"
+        className="block bg-[#0B101D] px-4 py-2.5 text-center text-xs font-bold text-white transition hover:bg-slate-800 sm:text-sm"
+      >
+        {lang === 'si' ? 'යථාර්ථවාදී 3D වේදිකාව බලන්න' : 'Open the realistic 3D stage'}{' '}
+        <span className="text-amber-300" aria-hidden="true">→</span>
+      </a>
       <Navbar
         lang={lang}
         onLangChange={setLang}

@@ -1,5 +1,5 @@
 // Sculpts the Plan 3 guests as signed distance fields and meshes them offline.
-// Run: node scripts/bake-people.mjs   ->  docs/plan-preview/people.json
+// Run: node scripts/bake-people.mjs   ->  platform-ui/public/3d/people.json
 // Each guest is a set of parts (skin, main cloth, second cloth, hair, shoes, accent), meshed with
 // surface nets. Normals and ambient occlusion are read from the full-detail field, so even the
 // light version used at the back of the room keeps its folds.
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { availableParallelism } from 'node:os';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 
-const OUT = fileURLToPath(new URL('../docs/plan-preview/', import.meta.url));
+const OUT = fileURLToPath(new URL('../platform-ui/public/3d/', import.meta.url));
 const { sin, cos, abs, min, max, sqrt, hypot, atan2, exp, floor } = Math;
 const SKIN = 0, MAIN = 1, SECOND = 2, HAIR = 3, SHOE = 4, ACCENT = 5;
 

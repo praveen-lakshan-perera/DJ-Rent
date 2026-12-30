@@ -1,10 +1,10 @@
-// Static server for the plan preview: node docs/plan-preview/serve.mjs
+// Static server for the plan preview: node scripts/serve-3d.mjs
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+const root = fileURLToPath(new URL("../platform-ui/public/3d/", import.meta.url));
 const port = Number(process.env.PORT) || 4190;
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".bin": "application/octet-stream", ".jpg": "image/jpeg", ".webp": "image/webp" };
 http

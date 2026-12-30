@@ -1,7 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "plan-preview", "runtimeExecutable": "node", "runtimeArgs": ["docs/plan-preview/serve.mjs"], "port": 4190 }
+    { "name": "plan-preview", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve-3d.mjs"], "port": 4190 }
   ]
 }
 
