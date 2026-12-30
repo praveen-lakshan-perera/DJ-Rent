@@ -11,7 +11,7 @@ import { DemoTier, Lang, StageConfig } from './types/configurator';
  * Set to true to display the "Proposal Demo Closed / Client Approved" landing page
  * to public visitors. Internal team can still access the live studio via `?preview=quinn`.
  */
-const DEMO_CLOSED = true;
+const DEMO_CLOSED: boolean = false;
 
 interface ToastState {
   message: string;
